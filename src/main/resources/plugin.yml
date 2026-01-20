@@ -1,0 +1,42 @@
+name: FrozenFight
+main: com.gmail.badfalcon610.frozenfight.FrozenFight
+version: '${version}'
+api-version: '1.21'
+prefix: FF
+description: Snowball PvP minigame plugin
+
+commands:
+  ff:
+    description: FrozenFight main command
+    usage: /ff <subcommand>
+    permission: frozenfight.admin
+    permission-message: You don't have permission.
+  l:
+    description: Teleport to lobby
+    usage: /l
+    permission: frozenfight.lobby
+    permission-message: You don't have permission.
+  all:
+    description: Send message to all players
+    usage: /all <message>
+    permission: frozenfight.allchat
+    permission-message: You don't have permission.
+  r:
+    description: Respawn during game
+    usage: /r
+    permission: frozenfight.respawn
+    permission-message: You don't have permission.
+
+permissions:
+  frozenfight.admin:
+    description: Access to all FrozenFight admin commands
+    default: op
+  frozenfight.lobby:
+    description: Permission to use lobby teleport
+    default: true
+  frozenfight.respawn:
+    description: Permission to respawn during game
+    default: true
+  frozenfight.allchat:
+    description: Permission to use all chat
+    default: true

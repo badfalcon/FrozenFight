@@ -1,0 +1,64 @@
+# FrozenFight Configuration (1.21+)
+Mode: random
+LocationItem: WOODEN_SHOVEL
+
+Team:
+  Names:
+    - Red
+    - Blue
+
+Red:
+  Color: RED
+  Armor: IRON
+
+Blue:
+  Color: BLUE
+  Armor: DIAMOND
+
+Game:
+  SnowBallStacks: 2      # Number of snowball stacks to start with
+  GiveSnowBallNum: 5     # Snowballs given periodically
+  GiveSnowBallTime: 30   # Seconds between snowball refills
+  GameTime: 5            # Game duration in minutes
+  InvincibleTime: 20     # Invincibility after respawn (ticks, 20 = 1 second)
+
+Item:
+  TripleShot:
+    Active: false
+    Duration: 20         # Effect duration in seconds
+    Item:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3700
+      type: DIAMOND_BLOCK
+    Numbers: 0
+
+  Invisible:
+    Active: false
+    Duration: 10
+    Item:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3700
+      type: BEACON
+    Numbers: 0
+
+  SpeedUp:
+    Active: false
+    Duration: 10
+    Item:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3700
+      type: MINECART
+    Numbers: 0
+
+  SpawnCannon:
+    Active: false
+    Duration: 60
+    Item:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3700
+      type: CARVED_PUMPKIN
+    Numbers: 0
+
+Spectator:
+  Height: 20             # Minimum height for spectators
+  List: []               # List of spectator player names
