@@ -7,9 +7,11 @@ import com.gmail.badfalcon610.frozenfight.player.FFPlayer;
 import com.gmail.badfalcon610.frozenfight.player.FFSpectator;
 import com.gmail.badfalcon610.frozenfight.scoreboard.FFScoreboard;
 import com.gmail.badfalcon610.frozenfight.team.FFTeam;
+import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.*;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.*;
@@ -153,12 +155,12 @@ public class FFListener implements Listener {
     }
 
     @EventHandler
-    public void onAsyncPlayerChat(AsyncPlayerChatEvent event) {
+    public void onAsyncChat(AsyncChatEvent event) {
         if (world.hasMetadata("ingame") || world.hasMetadata("ready")) {
             Player p = event.getPlayer();
             if (!p.hasMetadata("TeamName")) return;
 
-            String message = event.getMessage();
+            Component originalMessage = event.originalMessage();
             event.setCancelled(true);
 
             String teamName = p.getMetadata("TeamName").get(0).asString();
@@ -170,7 +172,7 @@ public class FFListener implements Listener {
             Component chatMessage = Component.text("[Team] ")
                     .color(NamedTextColor.GRAY)
                     .append(Component.text("<" + p.getName() + "> ").color(teamColor != null ? teamColor : NamedTextColor.WHITE))
-                    .append(Component.text(message).color(NamedTextColor.WHITE));
+                    .append(originalMessage.color(NamedTextColor.WHITE));
 
             for (String entry : team.getEntries()) {
                 Player teammate = Bukkit.getPlayer(entry);
@@ -300,7 +302,9 @@ public class FFListener implements Listener {
         Item item = event.getItem();
 
         if (item.getItemStack().hasItemMeta() && item.getItemStack().getItemMeta().hasDisplayName()) {
-            String displayName = item.getItemStack().getItemMeta().getDisplayName();
+            Component displayNameComponent = item.getItemStack().getItemMeta().displayName();
+            String displayName = displayNameComponent != null
+                    ? PlainTextComponentSerializer.plainText().serialize(displayNameComponent) : "";
 
             switch (displayName) {
                 case "TripleShot" -> {

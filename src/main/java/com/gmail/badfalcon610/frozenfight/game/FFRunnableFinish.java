@@ -3,6 +3,7 @@ package com.gmail.badfalcon610.frozenfight.game;
 import com.gmail.badfalcon610.frozenfight.FrozenFight;
 import com.gmail.badfalcon610.frozenfight.player.FFLobby;
 import com.gmail.badfalcon610.frozenfight.player.FFSpectator;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -40,7 +41,7 @@ public class FFRunnableFinish extends BukkitRunnable {
             player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 1, 1);
 
             if (!FFSpectator.isSpectating(player)) {
-                plugin.getGameTimer().setTitle("Game Finished");
+                plugin.getGameTimer().name(Component.text("Game Finished"));
             }
 
             for (Player other : players) {
@@ -68,7 +69,7 @@ public class FFRunnableFinish extends BukkitRunnable {
         public void run() {
             Collection<? extends Player> players = Bukkit.getOnlinePlayers();
             for (Player player : players) {
-                plugin.getGameTimer().removePlayer(player);
+                player.hideBossBar(plugin.getGameTimer());
 
                 if (FFSpectator.isSpectating(player)) {
                     spec.removeSpectate(player);

@@ -4,12 +4,11 @@ import com.gmail.badfalcon610.frozenfight.command.FFCommandExecutor;
 import com.gmail.badfalcon610.frozenfight.command.FFTabCompleter;
 import com.gmail.badfalcon610.frozenfight.listener.FFListener;
 import com.gmail.badfalcon610.frozenfight.scoreboard.FFScoreboard;
+import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.boss.BarColor;
-import org.bukkit.boss.BarStyle;
-import org.bukkit.boss.BossBar;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
@@ -29,15 +28,14 @@ public class FrozenFight extends JavaPlugin {
         saveDefaultConfig();
 
         ScoreboardManager manager = Bukkit.getScoreboardManager();
-        if (manager == null) {
-            getLogger().severe("ScoreboardManager is not available!");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-
         board = manager.getNewScoreboard();
 
-        gameTimer = Bukkit.createBossBar("", BarColor.BLUE, BarStyle.SOLID);
+        gameTimer = BossBar.bossBar(
+                Component.text(""),
+                1.0f,
+                BossBar.Color.BLUE,
+                BossBar.Overlay.PROGRESS
+        );
 
         new FFScoreboard(this).setScoreboard();
 
@@ -65,7 +63,9 @@ public class FrozenFight extends JavaPlugin {
     @Override
     public void onDisable() {
         if (gameTimer != null) {
-            gameTimer.removeAll();
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                player.hideBossBar(gameTimer);
+            }
         }
         getLogger().info("FrozenFight has been disabled!");
     }

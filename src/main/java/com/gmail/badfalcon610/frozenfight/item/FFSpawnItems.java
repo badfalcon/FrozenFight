@@ -1,6 +1,7 @@
 package com.gmail.badfalcon610.frozenfight.item;
 
 import com.gmail.badfalcon610.frozenfight.FrozenFight;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -44,7 +45,7 @@ public class FFSpawnItems extends BukkitRunnable {
 
                     ItemMeta itemMeta = itemStack.getItemMeta();
                     if (itemMeta != null) {
-                        itemMeta.setDisplayName(itemName);
+                        itemMeta.displayName(Component.text(itemName));
                         itemStack.setItemMeta(itemMeta);
                     }
 

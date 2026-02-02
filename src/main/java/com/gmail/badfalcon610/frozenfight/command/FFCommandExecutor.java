@@ -560,10 +560,10 @@ public class FFCommandExecutor implements CommandExecutor {
         plugin.getLogger().info("Game start command executed");
         Bukkit.broadcast(FrozenFight.prefixedMessage("Game starting soon..."));
 
-        plugin.getGameTimer().setTitle("Time: " + gameMin + ":" + gameSecString);
-        plugin.getGameTimer().setProgress(1.0);
+        plugin.getGameTimer().name(Component.text("Time: " + gameMin + ":" + gameSecString));
+        plugin.getGameTimer().progress(1.0f);
         for (Player player : players) {
-            plugin.getGameTimer().addPlayer(player);
+            player.showBossBar(plugin.getGameTimer());
         }
 
         new FFGameStartCountdown(plugin, count).runTaskTimer(plugin, 0, 20);

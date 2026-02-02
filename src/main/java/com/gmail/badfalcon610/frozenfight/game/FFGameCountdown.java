@@ -3,6 +3,7 @@ package com.gmail.badfalcon610.frozenfight.game;
 import com.gmail.badfalcon610.frozenfight.FrozenFight;
 import com.gmail.badfalcon610.frozenfight.player.FFSpectator;
 import com.gmail.badfalcon610.frozenfight.scoreboard.FFScoreboard;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -50,8 +51,8 @@ public class FFGameCountdown extends BukkitRunnable {
 
         for (Player player : onlinePlayers) {
             // Update boss bar
-            plugin.getGameTimer().setTitle("Time: " + gameMin + ":" + gameSecString);
-            plugin.getGameTimer().setProgress((double) gameTime / maxTime);
+            plugin.getGameTimer().name(Component.text("Time: " + gameMin + ":" + gameSecString));
+            plugin.getGameTimer().progress((float) gameTime / maxTime);
 
             if (gameTime <= 10) {
                 player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1, 1);
@@ -77,7 +78,9 @@ public class FFGameCountdown extends BukkitRunnable {
         if (gameTime > 0) {
             gameTime--;
         } else {
-            plugin.getGameTimer().removeAll();
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                p.hideBossBar(plugin.getGameTimer());
+            }
             cancel();
         }
     }
